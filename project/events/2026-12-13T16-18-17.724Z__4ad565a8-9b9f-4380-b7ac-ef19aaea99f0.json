@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "4ad565a8-9b9f-4380-b7ac-ef19aaea99f0",
+  "issue_id": "cli-login-669b00e5-78b6-459d-92eb-da92b55c9d51",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-13T16:18:17.724Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Rust client port of cli-login (Kanbus kbs-a12d60f6)",
+    "description": "Port only the client side to Rust inside this repo (rust/), sharing the session and storage format with Python. Conformance via the shared Gherkin features. Never use AWS keys.",
+    "issue_type": "story",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": null,
+    "labels": []
+  }
+}
