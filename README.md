@@ -32,6 +32,9 @@ pip install "cli-login[linux]"   # adds Secret Service support on Linux
 
 Requires Python 3.10 or newer.
 
+A Rust client with the same session and storage format lives in [`rust/`](rust/README.md), so a Rust tool and a
+Python tool share one signed-in session.
+
 ## Quick start
 
 cli-login is a library, not a finished CLI. Your product describes its identity provider in a `Target`, creates a

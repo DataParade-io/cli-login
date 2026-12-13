@@ -1,0 +1,43 @@
+[package]
+name = "cli-login"
+version = "0.0.0"
+edition = "2021"
+description = "Rust client for cli-login: PKCE sign-in, remote approval, secure session storage and renewal. Shares its session format with the Python library."
+license = "MIT"
+repository = "https://github.com/DataParade-io/cli-login"
+readme = "README.md"
+
+[lib]
+name = "cli_login"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+base64 = "0.22"
+getrandom = "0.3"
+url = "2"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+webbrowser = "1"
+hostname = "0.4"
+home = "0.5"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+secret-service = { version = "5", features = ["rt-async-io-crypto-rust"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Security_Credentials", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO"] }
+
+[dev-dependencies]
+cucumber = "0.22"
+futures = "0.3"
+tempfile = "3"
+
+[[test]]
+name = "conformance"
+harness = false

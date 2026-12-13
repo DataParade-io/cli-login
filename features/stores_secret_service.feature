@@ -46,6 +46,7 @@ Feature: The Linux Secret Service store
     And the keyring becomes locked
     Then reading "key-1" fails with guidance mentioning "unlock"
 
+  @python
   Scenario: A missing optional dependency is unavailable and names the extra
     Given the secretstorage package is not installed
     When a Secret Service store is probed
