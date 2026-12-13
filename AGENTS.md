@@ -46,6 +46,7 @@ python -m pip install -e ".[dev]"
 python -m ruff check .
 python -m pytest -q          # unit specs beside each module
 python -m behave features    # Gherkin specs
+(cd rust && cargo build --examples && cargo test)   # the Rust client, against the same Gherkin features
 ```
 
 CI runs these on Linux, macOS and Windows, because the stores and locks differ by platform.

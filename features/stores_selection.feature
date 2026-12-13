@@ -23,7 +23,7 @@ Feature: Choosing a secure store
     When a store is opened for the target
     Then the chosen store is "memory agent"
 
-  @unix
+  @unix @python
   Scenario: Nothing usable fails with exact recovery steps
     Given a Linux machine where no store is usable
     When a store is opened for the target

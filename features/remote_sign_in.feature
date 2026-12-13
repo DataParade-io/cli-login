@@ -25,29 +25,34 @@ Feature: Remote sign-in from another device
     Then the CLI reports that the approval link expired
     And no session is stored
 
+  @broker
   Scenario: A used approval link cannot be used again
     Given a remote sign-in that was approved and collected
     When someone opens the same approval link
     Then the page says the link is no longer valid
 
+  @broker
   Scenario: Someone who knows the link cannot attach their own sign-in to it
     When the CLI starts a remote sign-in
     And someone else binds the link before the person approves
     And the person tries to approve it
     Then the page says the link is no longer valid
 
+  @broker
   Scenario: A callback from another browser is refused
     When the CLI starts a remote sign-in
     And the person approves it and the sign-in returns to a different browser
     Then the callback page refuses it
     And the broker holds no code for the sign-in
 
+  @broker
   Scenario: Only a poll that knows the poll secret receives the code, and only once
     Given a remote sign-in the person has approved
     When a poll without the poll secret asks for it
     Then that poll is told the sign-in does not exist
     And the CLI's own poll receives the code exactly once
 
+  @broker
   Scenario: A sign-in for a target the broker does not serve is refused
     When a CLI starts a remote sign-in for another target
     Then the broker refuses to start it
@@ -74,6 +79,7 @@ Feature: Remote sign-in from another device
     Then the CLI stores one session
     And the CLI printed that it is signed in as person@example.test
 
+  @broker
   Scenario: A caller that starts too many sign-ins is slowed down
     When one caller starts more sign-ins than the broker allows in a minute
     Then the broker refuses the extra one and says when to retry
