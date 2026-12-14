@@ -1,0 +1,20 @@
+{
+  "id": "cli-login-f1914aa4-59cb-4e91-add2-7479beed6551",
+  "title": "Publish the Rust crate cli-login 0.1.0 to crates.io",
+  "description": "",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "cli-login-333326d6-56fb-48cc-bee1-b2a349b145a4",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-14T20:51:32.512622Z",
+  "updated_at": "2026-12-14T20:51:32.513060Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
