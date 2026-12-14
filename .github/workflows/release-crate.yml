@@ -1,0 +1,33 @@
+name: release-crate
+
+# Publishes the Rust client to crates.io when a rust-v<version> tag is pushed.
+on:
+  push:
+    tags: ["rust-v*"]
+
+concurrency:
+  group: release-crate
+  cancel-in-progress: false
+
+jobs:
+  crates-io:
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write # OIDC trusted publishing; there is no API token or secret.
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: The tag matches the crate version
+        run: |
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')"
+          test "$GITHUB_REF_NAME" = "rust-v$version"
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
