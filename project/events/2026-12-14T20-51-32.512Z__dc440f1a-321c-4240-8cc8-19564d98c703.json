@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "dc440f1a-321c-4240-8cc8-19564d98c703",
+  "issue_id": "cli-login-f1914aa4-59cb-4e91-add2-7479beed6551",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-14T20:51:32.512Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Publish the Rust crate cli-login 0.1.0 to crates.io",
+    "description": "",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "cli-login-333326d6-56fb-48cc-bee1-b2a349b145a4",
+    "labels": []
+  }
+}
