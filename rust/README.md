@@ -1,6 +1,6 @@
 # cli-login for Rust
 
-The client side of [cli-login](../README.md) in Rust: PKCE sign-in on a loopback callback, `login --remote`
+The client side of [cli-login](https://github.com/DataParade-io/cli-login) in Rust: PKCE sign-in on a loopback callback, `login --remote`
 through a broker, secure session storage, renewal under a per-key lock, and honest logout. It is a port of the
 Python client, and it shares one session with it: a Rust tool and a Python tool for the same product (same target
 `namespace` and `key`) read and renew the same signed-in session.
@@ -62,3 +62,9 @@ cargo test
 ```
 
 `cargo test --test keychain_real -- --ignored` round-trips the real macOS Keychain.
+
+## Releasing
+
+The crate has its own version in `Cargo.toml`. To release, raise it, merge to `develop`, then push the tag
+`rust-v<version>` on that commit. `.github/workflows/release-crate.yml` publishes it with crates.io trusted
+publishing. The first release of a crate cannot use trusted publishing, so `0.1.0` is published by an owner.

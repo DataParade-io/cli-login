@@ -1,11 +1,13 @@
 [package]
 name = "cli-login"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2021"
 description = "Rust client for cli-login: PKCE sign-in, remote approval, secure session storage and renewal. Shares its session format with the Python library."
 license = "MIT"
 repository = "https://github.com/DataParade-io/cli-login"
 readme = "README.md"
+# The conformance tests read ../features, which is outside the package.
+exclude = ["tests/"]
 
 [lib]
 name = "cli_login"
